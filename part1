@@ -1,0 +1,47 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import plotly.express as px
+
+df = pd.read_csv("fruits.csv")
+
+
+plt.figure(figsize=(7,5))
+df.groupby("Fruit")["Quantity"].sum().plot(kind="bar", color="skyblue")
+plt.title("Total Quantities Sold (Matplotlib)")
+plt.xlabel("Fruit")
+plt.ylabel("Total Quantity")
+plt.tight_layout()
+plt.show()
+
+
+plt.figure(figsize=(7,5))
+df.groupby("Month")["Price"].mean().plot(kind="line", marker="o", color="orange")
+plt.title("Average Price Over Months (Matplotlib)")
+plt.xlabel("Month")
+plt.ylabel("Average Price")
+plt.tight_layout()
+plt.show()
+
+df["Sales"] = df["Quantity"] * df["Price"]
+sales_by_fruit = df.groupby("Fruit")["Sales"].sum()
+plt.figure(figsize=(6,6))
+sales_by_fruit.plot(kind="pie", autopct="%1.1f%%", startangle=90)
+plt.title("Sales Share (Matplotlib)")
+plt.ylabel("")
+plt.tight_layout()
+plt.show()
+
+
+fig_bar = px.bar(df.groupby("Fruit", as_index=False)["Quantity"].sum(),
+                 x="Fruit", y="Quantity", title="Total Quantities Sold (Plotly Express)",
+                 color="Fruit")
+fig_bar.show()
+
+fig_line = px.line(df.groupby("Month", as_index=False)["Price"].mean(),
+                   x="Month", y="Price", markers=True,
+                   title="Average Price Over Months (Plotly Express)")
+fig_line.show()
+
+fig_pie = px.pie(df, values="Sales", names="Fruit",
+                 title="Sales Share (Plotly Express)")
+fig_pie.show()
