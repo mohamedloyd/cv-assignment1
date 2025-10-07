@@ -1,0 +1,10 @@
+Fruit,Quantity,Price,Month
+Apple,120,3.5,January
+Banana,200,2.0,January
+Orange,150,4.0,January
+Apple,100,3.0,February
+Banana,180,2.2,February
+Orange,170,3.8,February
+Apple,90,3.2,March
+Banana,160,2.1,March
+Orange,200,3.9,March
